@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神祕靈感占卜</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: #e94560;
+            font-family: "Microsoft JhengHei", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #e94560;
+            border-radius: 15px;
+            background: #16213e;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+        }
+
+        .card {
+            width: 200px;
+            height: 300px;
+            background: #0f3460;
+            border: 5px solid #fff;
+            border-radius: 10px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card.flipping {
+            transform: rotateY(360deg);
+        }
+
+        button {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0f3460;
+            box-shadow: 0 0 10px #e94560;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            min-height: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>✨ 命運之示 ✨</h1>
+        <p>默想你的問題，然後點擊卡片</p>
+
+        <div class="card" id="fortuneCard" onclick="drawFortune()">?</div>
+
+        <div id="result">點擊上方卡片以揭示答案</div>
+        <br>
+        <button onclick="drawFortune()">重新占卜</button>
+    </div>
+
+    <script>
+        const fortunes = [
+            "【大吉】今日事半功倍，直覺會指引你正確的方向。",
+            "【小吉】保持耐性，美好的事情正在醞釀中。",
+            "【平】平穩即是福，適合靜下心來規劃未來。",
+            "【驚喜】意想不到的消息即將傳來，請保持開放心態。",
+            "【沈思】暫停腳步，聽聽內心深處真正的聲音。",
+            "【行動】別再猶豫了，現在就是踏出第一步的最佳時刻。"
+        ];
+
+        function drawFortune() {
+            const card = document.getElementById('fortuneCard');
+            const resultDisplay = document.getElementById('result');
+
+            // 增加翻轉動畫效果
+            card.classList.add('flipping');
+            resultDisplay.innerText = "正在感應能量...";
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * fortunes.length);
+                resultDisplay.innerText = fortunes[randomIndex];
+                card.innerText = "🔮";
+                card.classList.remove('flipping');
+            }, 600);
+        }
+    </script>
+</body>
+
+</html>
